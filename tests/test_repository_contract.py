@@ -22,11 +22,11 @@ PDK_JOB_ARGUMENTS = {
 GF_ARGUMENTS = {
     'CIEL_VERSION': '3.1.0',
     'CIEL_REPO_COMMIT': 'e180507a4190462d65cdded4448eb4f7bd2f30fa',
-    'GF180_PDK_COMMIT': '90e033ba34bd5ee3091c8ea0d61c04c5f038fd74',
+    'GF180_PDK_COMMIT': '18519922fbe66f4bb44388c662ab9bb1daa19f53',
 }
 GF_TEMPLATE_REVISIONS = {
-    'commit': '64eb55cdb1455d970d25f417206f8b1a102a71e8',
-    'librelaneCommit': 'd6d652bb63ce6623bced2d0af418b4969e2da1d3',
+    'commit': '1dec75e96fa1e2f25236428374c1cd7388ed93e4',
+    'librelaneCommit': 'ad205bb27222391ad14740d71046f26e6fab5535',
     'pdkCommit': GF_ARGUMENTS['GF180_PDK_COMMIT'],
 }
 IHP_ARGUMENTS = {

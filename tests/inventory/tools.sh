@@ -45,7 +45,7 @@ for key in sorted(commands.keys() | resources.keys()):
     record = {'key': key, 'name': name, 'path': path,
               'excluded': exclusions.get(key)}
     if key == 'OPEN_PDKS_NAME':
-        expected_revision = '90e033ba34bd5ee3091c8ea0d61c04c5f038fd74'
+        expected_revision = '18519922fbe66f4bb44388c662ab9bb1daa19f53'
         public_root = Path(os.environ['PDK_ROOT']) / 'gf180mcuD'
         resolved_root = public_root.resolve()
         record.update(manager='ciel', revision_key='GF180_PDK_COMMIT',

@@ -6,7 +6,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-PIN = '90e033ba34bd5ee3091c8ea0d61c04c5f038fd74'
+PIN = '18519922fbe66f4bb44388c662ab9bb1daa19f53'
 
 
 class CielIntegrity(unittest.TestCase):

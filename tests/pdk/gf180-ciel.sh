@@ -13,7 +13,7 @@ PY
 sak-pdk ihp-sg13g2
 original_ihp=$(readlink -f "$PDKPATH")
 sak-pdk gf180mcuD
-expected=90e033ba34bd5ee3091c8ea0d61c04c5f038fd74
+expected=18519922fbe66f4bb44388c662ab9bb1daa19f53
 test "${GF180_PDK_COMMIT:?missing installed GF revision}" = "$expected"
 resolved=$(readlink -f "$PDKPATH")
 [[ "$resolved" == "$PDK_ROOT/ciel/gf180mcu/versions/$expected/gf180mcuD" ]]

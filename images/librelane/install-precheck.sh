@@ -40,7 +40,7 @@ env -i HOME="$HOME" USER="${USER:-designer}" PATH=/usr/bin:/bin \
         [[ -d "$2/gf180mcuD" ]]
     ' precheck-install "$root/activate/gf-precheck.sh" "$root/pdks/gf-precheck" "$pdk_commit" "$ciel_version" \
     > "$root/metadata/gf-precheck.txt"
-# 1.8.2 still duplicates layer 96/0 for two different forbidden layers.
+# 1.8.3 still duplicates layer 96/0 for two different forbidden layers.
 git -C "$source_dir" apply "$scripts/patches/precheck-layer-ids.patch"
 [[ $(sha256sum "$source_dir/flake.lock") == "$lock_hash" ]] || {
     echo 'Precheck lock changed during installation' >&2; exit 1;

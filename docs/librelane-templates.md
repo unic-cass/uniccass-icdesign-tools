@@ -10,16 +10,17 @@ For template work, use `librelane-template`, which selects a separately recorded
 Nix development shell and PDK root. Do not combine these templates with the
 global LibreLane executable or the analog PDKs merely because the PDK names match.
 
-## GF180 update in 0.4.3
+## GF180 update in 0.4.4
 
-The wafer.space [Project Template 1.6.2](https://github.com/wafer-space/gf180mcu-project-template/releases/tag/1.6.2)
-and [Precheck 1.8.2](https://github.com/wafer-space/gf180mcu-precheck/releases/tag/1.8.2)
-both use the [GF180MCU-D PDK at `90e033ba`](https://github.com/fossi-foundation/open-pdks/commit/90e033ba34bd5ee3091c8ea0d61c04c5f038fd74).
-Their upstream locks now select the same LibreLane revision and provide Ciel 3.3.0.
-That revision fixes macro SPEF annotation upstream, so the toolbox no longer
-patches LibreLane for the GF template. Template 1.6.2 also fixes macro blockages.
+The wafer.space [Project Template 1.6.3](https://github.com/wafer-space/gf180mcu-project-template/releases/tag/1.6.3)
+and [Precheck 1.8.3](https://github.com/wafer-space/gf180mcu-precheck/releases/tag/1.8.3)
+both use the [GF180MCU-D PDK at `18519922`](https://github.com/fossi-foundation/open-pdks/commit/18519922fbe66f4bb44388c662ab9bb1daa19f53)
+and lock LibreLane `3.1.0rc1`. The global GF180 PDK uses the same revision.
+The update excludes unsupported cells such as `dyn_dfxtp_2` by default in
+`gf180mcu_as_sc_mcu7t3v3`. If your project uses this SCL, update its template
+and regenerate the layout for precheck. The default SCL is unchanged.
 Precheck rejects `ESD`, `FuseWindow_D`, and `POLYFUSE` and requires `GUARD_RING_MK`.
-The toolbox corrects the `FuseWindow_D` and `POLYFUSE` GDS layer IDs in 1.8.2.
+The toolbox still corrects the `FuseWindow_D` and `POLYFUSE` GDS layer IDs in 1.8.3.
 The template and precheck keep separate profiles and private PDK roots.
 The global LibreLane pin and the IHP pins are unchanged.
 The historical results at the end of this document apply to previous images,
@@ -98,10 +99,10 @@ the global toolchain:
 | GF flow | `/opt/librelane-templates/activate/gf.sh` | `/opt/librelane-templates/pdks/gf` |
 | GF precheck | `/opt/librelane-templates/activate/gf-precheck.sh` | `/opt/librelane-templates/pdks/gf-precheck` |
 
-Both select `PDK=gf180mcuD` at `90e033ba34bd5ee3091c8ea0d61c04c5f038fd74`.
+Both select `PDK=gf180mcuD` at `18519922fbe66f4bb44388c662ab9bb1daa19f53`.
 Do not override these roots with `/opt/pdks`: matching names and revisions do
 not make the environments interchangeable. For the wafer.space flow use the
-**GF environment's LibreLane**, based on `d6d652bb63ce6623bced2d0af418b4969e2da1d3`
+**GF environment's LibreLane**, based on `ad205bb27222391ad14740d71046f26e6fab5535`
 from the upstream lock, not the default `/opt/ac3e-ic-toolbox/bin/librelane`.
 
 Prefer the existing launcher for a project (it clears inherited Python/PDK
