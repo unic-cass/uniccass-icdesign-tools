@@ -40,10 +40,10 @@ class LibreLaneTemplates(unittest.TestCase):
         self.assertEqual(pins['ihp'], baseline['librelaneTemplates']['ihp'])
         self.assertEqual(pins['gf'], {
             'url': 'https://github.com/wafer-space/gf180mcu-project-template',
-            'commit': '1dec75e96fa1e2f25236428374c1cd7388ed93e4',
+            'commit': '64d27127cdd64d12468e866a831aa6714f2be50a',
             'librelaneCommit': 'ad205bb27222391ad14740d71046f26e6fab5535',
             'pdk': 'gf180mcuD',
-            'pdkCommit': '18519922fbe66f4bb44388c662ab9bb1daa19f53',
+            'pdkCommit': '354ca965b3ea7bc881dc849e27f00d1e1d7a2376',
         })
 
     def test_installer_materializes_precheck_and_uses_upstream_template_locks(self):

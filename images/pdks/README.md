@@ -2,7 +2,7 @@
 
 The global installer consumes `CIEL_VERSION=3.1.0`,
 `CIEL_REPO_COMMIT=e180507a4190462d65cdded4448eb4f7bd2f30fa` (installed by
-Docker), `GF180_PDK_COMMIT=18519922fbe66f4bb44388c662ab9bb1daa19f53`, and an
+Docker), `GF180_PDK_COMMIT=354ca965b3ea7bc881dc849e27f00d1e1d7a2376`, and an
 explicit `PDK_ROOT`. It downloads data, not architecture-specific executables;
 Magic is not needed to download or patch this artifact. There is no legacy
 build/download fallback.
@@ -11,13 +11,14 @@ build/download fallback.
 
 - [Ciel source](https://github.com/fossi-foundation/ciel/tree/e180507a4190462d65cdded4448eb4f7bd2f30fa):
   `pyproject.toml`, `families.py`, `manage.py`, `source.py`.
-- [GF180 release](https://github.com/fossi-foundation/ciel-releases/releases/tag/gf180mcu-18519922fbe66f4bb44388c662ab9bb1daa19f53)
-- [Artifact manifest](https://fossi-foundation.github.io/ciel-releases/gf180mcu/18519922fbe66f4bb44388c662ab9bb1daa19f53/manifest.json)
+- [GF180 release](https://github.com/fossi-foundation/ciel-releases/releases/tag/gf180mcu-354ca965b3ea7bc881dc849e27f00d1e1d7a2376)
+- [Artifact manifest](https://fossi-foundation.github.io/ciel-releases/gf180mcu/354ca965b3ea7bc881dc849e27f00d1e1d7a2376/manifest.json)
 
 The manifest contains `common.tar.zst` and 15 library archives. The downloaded
 common archive includes Xschem symbols/config, ngspice models, Magic technology,
 Netgen support, LibreLane config, KLayout technology/rules/PCells/macros and
-upstream license headers. The `18519922` update excludes unsupported cells such as `dyn_dfxtp_2`
+upstream license headers. Revision `354ca965` checks all timing corners by default,
+corrects Magic `MSLOTMT.1` and adds `NP/PP.3a/b`. The earlier `18519922` update excludes unsupported cells such as `dyn_dfxtp_2`
 from default synthesis with `gf180mcu_as_sc_mcu7t3v3`. It also updates the
 KLayout PCells and DRC deck for asymmetric 10 V FETs and refreshes Magic DRC.
 No old fd_pr checkout or deck overlay is needed. The format-35 technology

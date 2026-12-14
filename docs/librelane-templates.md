@@ -10,15 +10,15 @@ For template work, use `librelane-template`, which selects a separately recorded
 Nix development shell and PDK root. Do not combine these templates with the
 global LibreLane executable or the analog PDKs merely because the PDK names match.
 
-## GF180 update in 0.4.4
+## GF180 update in 0.4.5
 
-The wafer.space [Project Template 1.6.3](https://github.com/wafer-space/gf180mcu-project-template/releases/tag/1.6.3)
-and [Precheck 1.8.3](https://github.com/wafer-space/gf180mcu-precheck/releases/tag/1.8.3)
-both use the [GF180MCU-D PDK at `18519922`](https://github.com/fossi-foundation/open-pdks/commit/18519922fbe66f4bb44388c662ab9bb1daa19f53)
-and lock LibreLane `3.1.0rc1`. The global GF180 PDK uses the same revision.
-The update excludes unsupported cells such as `dyn_dfxtp_2` by default in
-`gf180mcu_as_sc_mcu7t3v3`. If your project uses this SCL, update its template
-and regenerate the layout for precheck. The default SCL is unchanged.
+The wafer.space [Project Template 1.6.4](https://github.com/wafer-space/gf180mcu-project-template/releases/tag/1.6.4)
+and global installation use [GF180MCU-D `354ca965`](https://github.com/fossi-foundation/open-pdks/commit/354ca965b3ea7bc881dc849e27f00d1e1d7a2376).
+LibreLane now checks timing violations at all corners by default. To restore
+TT-only checks, set `TIMING_VIOLATION_CORNERS: "*tt*"` in the project YAML.
+Magic DRC corrects `MSLOTMT.1` and adds `NP/PP.3a/b`.
+[Precheck 1.8.3](https://github.com/wafer-space/gf180mcu-precheck/releases/tag/1.8.3)
+keeps its own PDK at `18519922`. Both flows lock LibreLane `3.1.0rc1`.
 Precheck rejects `ESD`, `FuseWindow_D`, and `POLYFUSE` and requires `GUARD_RING_MK`.
 The toolbox still corrects the `FuseWindow_D` and `POLYFUSE` GDS layer IDs in 1.8.3.
 The template and precheck keep separate profiles and private PDK roots.
@@ -99,8 +99,8 @@ the global toolchain:
 | GF flow | `/opt/librelane-templates/activate/gf.sh` | `/opt/librelane-templates/pdks/gf` |
 | GF precheck | `/opt/librelane-templates/activate/gf-precheck.sh` | `/opt/librelane-templates/pdks/gf-precheck` |
 
-Both select `PDK=gf180mcuD` at `18519922fbe66f4bb44388c662ab9bb1daa19f53`.
-Do not override these roots with `/opt/pdks`: matching names and revisions do
+Both select `PDK=gf180mcuD`, but the flow uses `354ca965` and precheck uses `18519922`.
+Do not override these roots with `/opt/pdks`: matching PDK names do
 not make the environments interchangeable. For the wafer.space flow use the
 **GF environment's LibreLane**, based on `ad205bb27222391ad14740d71046f26e6fab5535`
 from the upstream lock, not the default `/opt/ac3e-ic-toolbox/bin/librelane`.

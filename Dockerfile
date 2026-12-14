@@ -27,7 +27,7 @@ ARG OPEN_PDKS_REPO_URL
 ARG OPEN_PDKS_REPO_COMMIT
 ARG OPEN_PDKS_NAME
 
-# Global Ciel 3.1.0 and wafer.space GF180 PDK used by template 1.6.3
+# Global Ciel 3.1.0 and wafer.space GF180 PDK used by template 1.6.4
 ARG CIEL_VERSION
 ARG CIEL_REPO_COMMIT
 ARG GF180_PDK_COMMIT
